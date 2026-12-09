@@ -6,7 +6,7 @@ import pandas as pd
 
 DOSYA = Path("randevular.json")
 
-# Hizmet ücretleri ve tahmini maliyetleri (TL)
+
 HIZMETLER = {
     "Masaj": {"ucret": 1000, "maliyet": 400},
     "Cilt Bakimi": {"ucret": 800, "maliyet": 300},
@@ -16,15 +16,14 @@ HIZMETLER = {
 
 
 class Kisi:
-    """Müşteriye ait temel bilgileri tutar."""
+    
 
     def __init__(self, musteri_adi):
         self.musteri_adi = musteri_adi
 
 
 class Randevu(Kisi):
-    """Kisi sınıfından kalıtım alır; randevu bilgilerini de tutar."""
-
+   
     def __init__(self, randevu_id, musteri_adi, tarih, saat, hizmet,
                  ucret, maliyet, durum="Aktif"):
         super().__init__(musteri_adi)
@@ -37,7 +36,7 @@ class Randevu(Kisi):
         self.durum = durum
 
     def sozluk_yap(self):
-        """Nesneyi JSON'a kaydedilebilecek sözlüğe dönüştürür."""
+        
         return {
             "randevu_id": self.randevu_id,
             "musteri_adi": self.musteri_adi,
@@ -51,7 +50,7 @@ class Randevu(Kisi):
 
 
 def ornek_randevulari_olustur():
-    """İlk çalıştırmada kullanılacak 20 örnek randevuyu oluşturur."""
+   
     ornekler = [
         ("Ahmet Yilmaz", "2026-11-20", "09:00", "Masaj", "Tamamlandı"),
         ("Ayse Demir", "2026-11-21", "10:00", "Cilt Bakimi", "Tamamlandı"),
@@ -84,7 +83,7 @@ def ornek_randevulari_olustur():
 
 
 def dosyadan_yukle():
-    """JSON dosyası varsa kayıtları yükler; yoksa 20 örnek kayıt oluşturur."""
+   
     if not DOSYA.exists():
         kayitlar = ornek_randevulari_olustur()
         dosyaya_kaydet(kayitlar)
@@ -99,7 +98,7 @@ def dosyadan_yukle():
 
 
 def dosyaya_kaydet(randevular):
-    """Bütün randevuları JSON dosyasına kaydeder."""
+    
     with DOSYA.open("w", encoding="utf-8") as dosya:
         json.dump(randevular, dosya, ensure_ascii=False, indent=4)
 
